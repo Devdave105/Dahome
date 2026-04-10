@@ -1,481 +1,328 @@
-// ===== AOS INIT =====
+/* DaHome Essentials — script.js */
 document.addEventListener('DOMContentLoaded', () => {
-  AOS.init({ duration: 700, once: true, offset: 60, easing: 'ease-out-cubic' });
-
-  initNavbar();
-  initHeroSlider();
+  AOS.init({ duration:660, once:true, offset:50, easing:'ease-out-quad' });
+  initHeader();
+  initHero();
   initCountdown();
-  initSizeBtns();
-  initFilterTabs();
+  initSizes();
+  initFilters();
   initCart();
   initFAQ();
-  initStarSelector();
-  initVideoUnmute();
-  initBackToTop();
-  initScrollAnimations();
+  initStars();
+  initVideos();
+  initBTT();
 });
 
-// ===== NAVBAR =====
-function initNavbar() {
-  const navbar = document.getElementById('navbar');
-  const hamburger = document.getElementById('hamburger');
-  const navLinks = document.getElementById('navLinks');
+/* ---- HEADER ---- */
+function initHeader() {
+  const hdr    = document.getElementById('hdr');
+  const ham    = document.getElementById('ham');
+  const mDrawer= document.getElementById('mDrawer');
+  const shade  = document.getElementById('mShade');
 
-  function openMenu() {
-    hamburger.classList.add('open');
-    navLinks.classList.add('open');
+  // sticky
+  window.addEventListener('scroll', () => {
+    hdr.classList.toggle('stuck', window.scrollY > 50);
+    document.getElementById('btt').classList.toggle('on', window.scrollY > 400);
+  }, {passive:true});
+
+  function openNav() {
+    hdr.classList.add('nav-open');
+    shade.classList.add('on');
     document.body.style.overflow = 'hidden';
   }
-
-  function closeMenu() {
-    hamburger.classList.remove('open');
-    navLinks.classList.remove('open');
+  function closeNav() {
+    hdr.classList.remove('nav-open');
+    shade.classList.remove('on');
     document.body.style.overflow = '';
   }
 
-  hamburger.addEventListener('click', (e) => {
+  ham.addEventListener('click', e => {
     e.stopPropagation();
-    hamburger.classList.contains('open') ? closeMenu() : openMenu();
+    hdr.classList.contains('nav-open') ? closeNav() : openNav();
   });
 
-  // Close on nav link click
-  navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', closeMenu);
+  // close on nav link click
+  document.querySelectorAll('.m-nav a').forEach(a => {
+    a.addEventListener('click', closeNav);
   });
 
-  // Close on click outside the menu (but not on hamburger)
-  document.addEventListener('click', (e) => {
-    if (navLinks.classList.contains('open') && !navLinks.contains(e.target) && !hamburger.contains(e.target)) {
-      closeMenu();
-    }
-  });
+  // close on shade tap
+  shade.addEventListener('click', closeNav);
 
-  // Close on Escape key
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeMenu();
-  });
-
-  window.addEventListener('scroll', () => {
-    navbar.classList.toggle('scrolled', window.scrollY > 60);
-    document.getElementById('backToTop').classList.toggle('show', window.scrollY > 400);
-  });
+  // escape key
+  document.addEventListener('keydown', e => { if(e.key==='Escape') closeNav(); });
 }
 
-// ===== HERO BG SLIDER (2 images + 1 video) =====
-function initHeroSlider() {
-  const slides = document.querySelectorAll('.hero-slide, .hero-video-slide');
-  let current = 0;
-  const durations = [10000, 10000, 10000];
+/* ---- HERO SLIDESHOW ---- */
+function initHero() {
+  const frames = document.querySelectorAll('.reel-frame');
+  const dots   = document.querySelectorAll('.dot');
+  let cur = 0;
 
-  function showSlide(index) {
-    slides.forEach((s, i) => s.classList.toggle('active', i === index));
+  function go(n) {
+    frames[cur].classList.remove('active');
+    dots[cur].classList.remove('active');
+    cur = n % frames.length;
+    frames[cur].classList.add('active');
+    dots[cur].classList.add('active');
   }
 
-  function nextSlide() {
-    current = (current + 1) % slides.length;
-    showSlide(current);
-    scheduleNext();
-  }
+  // dot clicks
+  dots.forEach((d,i) => d.addEventListener('click', () => { go(i); clearInterval(iv); iv = setInterval(() => go(cur+1), 10000); }));
 
-  function scheduleNext() {
-    setTimeout(nextSlide, durations[current] || 10000);
-  }
-
-  showSlide(0);
-  scheduleNext();
+  let iv = setInterval(() => go(cur+1), 10000);
 }
 
-// ===== COUNTDOWN TIMER (12 hours from now) =====
+/* ---- COUNTDOWN ---- */
 function initCountdown() {
-  const stored = localStorage.getItem('dahome_offer_end');
-  let endTime;
-
-  if (stored) {
-    endTime = parseInt(stored);
-  } else {
-    endTime = Date.now() + 12 * 60 * 60 * 1000;
-    localStorage.setItem('dahome_offer_end', endTime);
+  let end = parseInt(localStorage.getItem('dh_end') || '0');
+  if (!end || end < Date.now()) {
+    end = Date.now() + 12*3600*1000;
+    localStorage.setItem('dh_end', end);
   }
-
-  function update() {
-    const remaining = endTime - Date.now();
-    if (remaining <= 0) {
-      document.getElementById('cd-hours').textContent = '00';
-      document.getElementById('cd-minutes').textContent = '00';
-      document.getElementById('cd-seconds').textContent = '00';
-      return;
-    }
-    const h = Math.floor(remaining / 3600000);
-    const m = Math.floor((remaining % 3600000) / 60000);
-    const s = Math.floor((remaining % 60000) / 1000);
-    document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
-    document.getElementById('cd-minutes').textContent = String(m).padStart(2, '0');
-    document.getElementById('cd-seconds').textContent = String(s).padStart(2, '0');
-    setTimeout(update, 1000);
-  }
-  update();
+  const tick = () => {
+    const r = Math.max(0, end - Date.now());
+    document.getElementById('cdH').textContent = pad(Math.floor(r/3600000));
+    document.getElementById('cdM').textContent = pad(Math.floor((r%3600000)/60000));
+    document.getElementById('cdS').textContent = pad(Math.floor((r%60000)/1000));
+    if(r>0) setTimeout(tick,1000);
+  };
+  tick();
+  function pad(n){ return String(n).padStart(2,'0'); }
 }
 
-// ===== SIZE BUTTONS =====
-function initSizeBtns() {
-  document.querySelectorAll('.product-card').forEach(card => {
-    const sizeBtns = card.querySelectorAll('.size-btn');
-    const priceEl = card.querySelector('.product-price');
-
-    sizeBtns.forEach(btn => {
+/* ---- SIZE BUTTONS ---- */
+function initSizes() {
+  document.querySelectorAll('.pc').forEach(card => {
+    card.querySelectorAll('.sz').forEach(btn => {
       btn.addEventListener('click', () => {
-        sizeBtns.forEach(b => b.classList.remove('active'));
+        card.querySelectorAll('.sz').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        if (priceEl) {
-          const price = parseInt(btn.dataset.price);
-          priceEl.textContent = price.toLocaleString('en-NG');
-        }
+        const pid = card.querySelector('.ac-btn').dataset.pid;
+        const el  = document.getElementById(pid);
+        if(el) el.textContent = Number(btn.dataset.p).toLocaleString('en-NG');
       });
     });
   });
 }
 
-// ===== FILTER TABS =====
-function initFilterTabs() {
-  const tabs = document.querySelectorAll('.filter-tab');
-  const cards = document.querySelectorAll('.product-card');
-
-  tabs.forEach(tab => {
+/* ---- FILTERS ---- */
+function initFilters() {
+  document.querySelectorAll('.ft').forEach(tab => {
     tab.addEventListener('click', () => {
-      tabs.forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.ft').forEach(t => t.classList.remove('active'));
       tab.classList.add('active');
-      const filter = tab.dataset.filter;
-
-      cards.forEach(card => {
-        if (filter === 'all' || card.dataset.category === filter) {
-          card.classList.remove('hidden');
-          card.style.animation = 'none';
-          requestAnimationFrame(() => {
-            card.style.animation = '';
-          });
-        } else {
-          card.classList.add('hidden');
-        }
+      const f = tab.dataset.f;
+      document.querySelectorAll('.pc').forEach(c => {
+        c.classList.toggle('hidden', f!=='all' && c.dataset.f!==f);
       });
     });
   });
 }
 
-// ===== CART SYSTEM =====
+/* ---- CART ---- */
 let cart = [];
 
 function initCart() {
-  const cartToggleBtn = document.getElementById('cartToggleBtn');
-  const cartClose = document.getElementById('cartClose');
-  const cartBackdrop = document.getElementById('cartBackdrop');
+  document.getElementById('cartTrig').addEventListener('click', openCart);
+  document.getElementById('cartClose').addEventListener('click', closeCart);
+  document.getElementById('shade').addEventListener('click', closeCart);
 
-  cartToggleBtn.addEventListener('click', openCart);
-  cartClose.addEventListener('click', closeCart);
-  cartBackdrop.addEventListener('click', closeCart);
+  // add to cart via delegation
+  document.getElementById('pgrid').addEventListener('click', e => {
+    const btn = e.target.closest('.ac-btn');
+    if(!btn) return;
+    const card  = btn.closest('.pc');
+    const name  = btn.dataset.name;
+    const img   = btn.dataset.img;
+    const szEl  = document.getElementById(btn.dataset.sid);
+    const active= szEl ? szEl.querySelector('.sz.active') : null;
+    const size  = active ? active.textContent.trim() : 'Standard';
+    const price = active ? parseInt(active.dataset.p) : 0;
+
+    const ex = cart.find(i => i.name===name && i.size===size);
+    ex ? ex.qty++ : cart.push({name,img,size,price,qty:1});
+
+    updateBadge();
+    toast(`${name} added to cart`);
+    btn.textContent='Added ✓';
+    btn.classList.add('added');
+    setTimeout(()=>{ btn.textContent='Add to Cart'; btn.classList.remove('added'); },1600);
+  });
 }
 
 function openCart() {
-  document.getElementById('cartSidebar').classList.add('open');
-  document.getElementById('cartBackdrop').classList.add('show');
-  document.body.style.overflow = 'hidden';
+  document.getElementById('cartDrawer').classList.add('open');
+  document.getElementById('shade').classList.add('on');
+  document.body.style.overflow='hidden';
   renderCart();
 }
-
 function closeCart() {
-  document.getElementById('cartSidebar').classList.remove('open');
-  document.getElementById('cartBackdrop').classList.remove('show');
-  document.body.style.overflow = '';
-}
-
-function addToCartFromCard(btn) {
-  const card = btn.closest('.product-card');
-  const name = btn.dataset.name;
-  const img = btn.dataset.img;
-  const activeSize = card.querySelector('.size-btn.active');
-  const size = activeSize ? activeSize.dataset.size : 'Standard';
-  const price = activeSize ? parseInt(activeSize.dataset.price) : 0;
-
-  const existing = cart.find(i => i.name === name && i.size === size);
-  if (existing) {
-    existing.qty++;
-  } else {
-    cart.push({ name, img, size, price, qty: 1 });
-  }
-
-  updateCartCount();
-  showToast(`${name} (${size}) added to cart`);
-
-  // Animate button
-  btn.textContent = 'Added';
-  btn.classList.add('added');
-  setTimeout(() => {
-    btn.textContent = 'Add to Cart';
-    btn.classList.remove('added');
-  }, 1500);
+  document.getElementById('cartDrawer').classList.remove('open');
+  document.getElementById('shade').classList.remove('on');
+  document.body.style.overflow='';
 }
 
 function renderCart() {
-  const cartItemsEl = document.getElementById('cartItems');
-  const cartEmptyEl = document.getElementById('cartEmpty');
-  const cartFooterEl = document.getElementById('cartFooter');
-  const cartTotalEl = document.getElementById('cartTotal');
+  const body  = document.getElementById('cdBody');
+  const empty = document.getElementById('cdEmpty');
+  const foot  = document.getElementById('cdFoot');
+  const totEl = document.getElementById('cdTot');
 
-  cartItemsEl.innerHTML = '';
+  // remove old items
+  body.querySelectorAll('.ci2').forEach(e=>e.remove());
 
-  if (cart.length === 0) {
-    cartItemsEl.appendChild(cartEmptyEl);
-    cartEmptyEl.style.display = 'flex';
-    cartFooterEl.style.display = 'none';
-    return;
-  }
+  if(!cart.length){ empty.style.display='flex'; foot.style.display='none'; return; }
+  empty.style.display='none'; foot.style.display='block';
 
-  cartEmptyEl.style.display = 'none';
-  cartFooterEl.style.display = 'block';
-
-  let total = 0;
-
-  cart.forEach((item, index) => {
-    total += item.price * item.qty;
-    const el = document.createElement('div');
-    el.className = 'cart-item';
-    el.innerHTML = `
-      <div class="cart-item-img"><img src="${item.img}" alt="${item.name}" /></div>
-      <div class="cart-item-info">
-        <div class="cart-item-name">${item.name}</div>
-        <div class="cart-item-meta">${item.size}</div>
+  let tot=0;
+  cart.forEach((item,i)=>{
+    tot += item.price*item.qty;
+    const el=document.createElement('div');
+    el.className='ci2';
+    el.innerHTML=`
+      <div class="ci2-img"><img src="${item.img}" alt="${item.name}"/></div>
+      <div class="ci2-info">
+        <div class="ci2-name">${item.name}</div>
+        <div class="ci2-sz">${item.size}</div>
+        <div class="qc">
+          <button class="qb" onclick="adjQty(${i},-1)">−</button>
+          <span class="qn">${item.qty}</span>
+          <button class="qb" onclick="adjQty(${i},1)">+</button>
+        </div>
       </div>
-      <div class="cart-item-controls">
-        <button class="qty-btn" onclick="changeQty(${index}, -1)">-</button>
-        <span class="qty-display">${item.qty}</span>
-        <button class="qty-btn" onclick="changeQty(${index}, 1)">+</button>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+        <span class="ci2-pr">₦${(item.price*item.qty).toLocaleString('en-NG')}</span>
+        <button class="rm" onclick="rmItem(${i})" aria-label="Remove">✕</button>
       </div>
-      <span class="cart-item-price">${(item.price * item.qty).toLocaleString('en-NG')}</span>
-      <button class="remove-item" onclick="removeItem(${index})">&#215;</button>
     `;
-    cartItemsEl.appendChild(el);
+    body.appendChild(el);
   });
-
-  cartTotalEl.textContent = 'N' + total.toLocaleString('en-NG');
+  totEl.textContent='₦'+tot.toLocaleString('en-NG');
 }
 
-function changeQty(index, delta) {
-  cart[index].qty += delta;
-  if (cart[index].qty <= 0) {
-    cart.splice(index, 1);
-  }
-  updateCartCount();
-  renderCart();
-}
+function adjQty(i,d){ cart[i].qty+=d; if(cart[i].qty<=0) cart.splice(i,1); updateBadge(); renderCart(); }
+function rmItem(i){ cart.splice(i,1); updateBadge(); renderCart(); }
+function updateBadge(){ document.getElementById('cartNum').textContent=cart.reduce((s,i)=>s+i.qty,0); }
 
-function removeItem(index) {
-  cart.splice(index, 1);
-  updateCartCount();
-  renderCart();
-}
-
-function updateCartCount() {
-  const total = cart.reduce((sum, i) => sum + i.qty, 0);
-  document.getElementById('cartCount').textContent = total;
-}
-
-function proceedToCheckout() {
-  if (cart.length === 0) return;
+/* ---- CHECKOUT ---- */
+function goCheckout() {
+  if(!cart.length) return;
   closeCart();
-
-  const checkoutItemsEl = document.getElementById('checkoutItems');
-  const checkoutTotalEl = document.getElementById('checkoutTotal');
-
-  checkoutItemsEl.innerHTML = '';
-  let total = 0;
-
-  cart.forEach(item => {
-    total += item.price * item.qty;
-    const row = document.createElement('div');
-    row.className = 'checkout-item-row';
-    row.innerHTML = `<span>${item.qty}x ${item.name} (${item.size})</span><span>N${(item.price * item.qty).toLocaleString('en-NG')}</span>`;
-    checkoutItemsEl.appendChild(row);
+  const itemsEl=document.getElementById('mitems');
+  const totEl  =document.getElementById('mtot');
+  itemsEl.innerHTML='';
+  let tot=0;
+  cart.forEach(item=>{
+    tot+=item.price*item.qty;
+    const r=document.createElement('div');
+    r.className='mrow';
+    r.innerHTML=`<span>${item.qty}× ${item.name} (${item.size})</span><span>₦${(item.price*item.qty).toLocaleString('en-NG')}</span>`;
+    itemsEl.appendChild(r);
   });
+  totEl.textContent='₦'+tot.toLocaleString('en-NG');
+  document.getElementById('modal').style.display='flex';
+  document.body.style.overflow='hidden';
+}
+function closeModal(){ document.getElementById('modal').style.display='none'; document.body.style.overflow=''; }
+document.addEventListener('click', e=>{ const m=document.getElementById('modal'); if(m&&m.style.display==='flex'&&e.target===m) closeModal(); });
 
-  checkoutTotalEl.textContent = 'N' + total.toLocaleString('en-NG');
-  document.getElementById('checkoutModal').style.display = 'flex';
-  document.body.style.overflow = 'hidden';
+function sendWA() {
+  const n=document.getElementById('moN').value.trim();
+  const p=document.getElementById('moP').value.trim();
+  const a=document.getElementById('moA').value.trim();
+  const c=document.getElementById('moC').value.trim();
+  const x=document.getElementById('moX').value.trim();
+  if(!n||!p||!a||!c){ toast('Please fill all required fields'); return; }
+  let msg=`Hello DaHome Essentials, I'd like to order:\n\n*Name:* ${n}\n*Phone:* ${p}\n*Address:* ${a}, ${c}\n\n*Items:*\n`;
+  let tot=0;
+  cart.forEach(i=>{ msg+=`- ${i.qty}× ${i.name} (${i.size}) = ₦${(i.price*i.qty).toLocaleString('en-NG')}\n`; tot+=i.price*i.qty; });
+  msg+=`\n*Total: ₦${tot.toLocaleString('en-NG')}*`;
+  if(x) msg+=`\n\n*Note:* ${x}`;
+  window.open('https://wa.me/2349031538922?text='+encodeURIComponent(msg),'_blank');
+  closeModal();
 }
 
-function closeCheckout() {
-  document.getElementById('checkoutModal').style.display = 'none';
-  document.body.style.overflow = '';
+/* ---- CONTACT ---- */
+function sendContact() {
+  const n=document.getElementById('cfN').value.trim();
+  const p=document.getElementById('cfP').value.trim();
+  const m=document.getElementById('cfM').value.trim();
+  if(!n||!m){ toast('Please enter your name and message'); return; }
+  window.open('https://wa.me/2349031538922?text='+encodeURIComponent(`Hello DaHome,\n\nName: ${n}\nPhone: ${p}\n\nMessage: ${m}`),'_blank');
 }
 
-function sendToWhatsApp() {
-  const name = document.getElementById('buyerName').value.trim();
-  const phone = document.getElementById('buyerPhone').value.trim();
-  const address = document.getElementById('buyerAddress').value.trim();
-  const city = document.getElementById('buyerCity').value.trim();
-  const note = document.getElementById('buyerNote').value.trim();
-
-  if (!name || !phone || !address || !city) {
-    alert('Please fill in all required fields.');
-    return;
-  }
-
-  let orderText = `Hello DaHome Essentials, I'd like to place an order:\n\n`;
-  orderText += `*Customer Details*\n`;
-  orderText += `Name: ${name}\n`;
-  orderText += `Phone: ${phone}\n`;
-  orderText += `Address: ${address}, ${city}\n\n`;
-  orderText += `*Order Items*\n`;
-
-  let total = 0;
-  cart.forEach(item => {
-    orderText += `- ${item.qty}x ${item.name} (${item.size}) = N${(item.price * item.qty).toLocaleString('en-NG')}\n`;
-    total += item.price * item.qty;
-  });
-
-  orderText += `\n*Total: N${total.toLocaleString('en-NG')}*\n`;
-  if (note) orderText += `\nNote: ${note}`;
-
-  const url = `https://wa.me/2349031538922?text=${encodeURIComponent(orderText)}`;
-  window.open(url, '_blank');
-  closeCheckout();
-}
-
-function sendContactToWhatsApp() {
-  const name = document.querySelector('.contact-form input:nth-child(1)').value.trim();
-  const phone = document.querySelector('.contact-form input:nth-child(2)').value.trim();
-  const msg = document.querySelector('.contact-form textarea').value.trim();
-
-  if (!name || !msg) {
-    alert('Please enter your name and message.');
-    return;
-  }
-  const text = `Hello DaHome,\n\nName: ${name}\nPhone: ${phone}\n\nMessage: ${msg}`;
-  window.open(`https://wa.me/2349031538922?text=${encodeURIComponent(text)}`, '_blank');
-}
-
-// ===== TOAST =====
-function showToast(msg) {
-  const toast = document.getElementById('toast');
-  toast.textContent = msg;
-  toast.classList.add('show');
-  setTimeout(() => toast.classList.remove('show'), 3000);
-}
-
-// ===== FAQ =====
+/* ---- FAQ ---- */
 function initFAQ() {
-  document.querySelectorAll('.faq-question').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const item = btn.closest('.faq-item');
-      const isOpen = item.classList.contains('open');
-      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
-      if (!isOpen) item.classList.add('open');
+  document.querySelectorAll('.fq').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const fi=btn.closest('.fi');
+      const open=fi.classList.contains('open');
+      document.querySelectorAll('.fi').forEach(f=>f.classList.remove('open'));
+      if(!open) fi.classList.add('open');
     });
   });
 }
 
-// ===== STAR SELECTOR =====
-function initStarSelector() {
-  const stars = document.querySelectorAll('#starSelector span');
-  let selected = 0;
-
-  stars.forEach((star, i) => {
-    star.addEventListener('mouseover', () => {
-      stars.forEach((s, j) => s.classList.toggle('active', j <= i));
-    });
-    star.addEventListener('mouseout', () => {
-      stars.forEach((s, j) => s.classList.toggle('active', j < selected));
-    });
-    star.addEventListener('click', () => {
-      selected = i + 1;
-      stars.forEach((s, j) => s.classList.toggle('active', j < selected));
-    });
+/* ---- STAR PICKER ---- */
+let selStars=0;
+function initStars() {
+  const stars=document.querySelectorAll('#spick span');
+  stars.forEach((s,i)=>{
+    s.addEventListener('mouseover',()=>stars.forEach((x,j)=>x.classList.toggle('lit',j<=i)));
+    s.addEventListener('mouseout', ()=>stars.forEach((x,j)=>x.classList.toggle('lit',j<selStars)));
+    s.addEventListener('click',   ()=>{ selStars=i+1; stars.forEach((x,j)=>x.classList.toggle('lit',j<selStars)); });
   });
 }
-
-function submitReview() {
-  const name = document.getElementById('reviewName').value.trim();
-  const location = document.getElementById('reviewLocation').value.trim();
-  const text = document.getElementById('reviewText').value.trim();
-  const selectedStars = document.querySelectorAll('#starSelector span.active').length;
-
-  if (!name || !text || selectedStars === 0) {
-    showToast('Please fill in all fields and select a rating.');
-    return;
-  }
-
-  const grid = document.getElementById('reviewsGrid');
-  const card = document.createElement('div');
-  card.className = 'review-card';
-
-  const starsHTML = Array.from({ length: 5 }, (_, i) =>
-    `<span style="color:${i < selectedStars ? 'var(--gold)' : '#ddd'}">&#9733;</span>`
-  ).join('');
-
-  const initials = name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
-
-  card.innerHTML = `
-    <div class="review-top">
-      <div style="width:44px;height:44px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:0.9rem;flex-shrink:0">${initials}</div>
-      <div>
-        <strong>${name}</strong>
-        <span class="review-location">${location || 'Nigeria'}</span>
-        <div class="stars small">${starsHTML}</div>
-      </div>
-      <span class="google-badge">G</span>
+function submitRev() {
+  const n=document.getElementById('rvN').value.trim();
+  const c=document.getElementById('rvC').value.trim();
+  const t=document.getElementById('rvT').value.trim();
+  if(!n||!t||!selStars){ toast('Please fill all fields and select a rating'); return; }
+  const starsH=Array.from({length:5},(_,i)=>`<span style="color:${i<selStars?'var(--g)':'#DDD'}">★</span>`).join('');
+  const init=n.split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase();
+  const el=document.createElement('div');
+  el.className='rc';
+  el.innerHTML=`
+    <div class="rc-top">
+      <div style="width:42px;height:42px;border-radius:50%;background:var(--g);color:#fff;font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center;flex-shrink:0">${init}</div>
+      <div><strong>${n}</strong><span>${c||'Nigeria'}</span><div class="stars sm">${starsH}</div></div>
+      <span class="gb">G</span>
     </div>
-    <p>"${text}"</p>
-    <span class="review-date">Just now</span>
+    <p>"${t}"</p>
+    <em>Just now</em>
   `;
-
-  grid.insertBefore(card, grid.firstChild);
-
-  document.getElementById('reviewName').value = '';
-  document.getElementById('reviewLocation').value = '';
-  document.getElementById('reviewText').value = '';
-  document.querySelectorAll('#starSelector span').forEach(s => s.classList.remove('active'));
-
-  showToast('Thank you for your review!');
-  card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  const grid=document.getElementById('rgrid');
+  grid.insertBefore(el,grid.firstChild);
+  document.getElementById('rvN').value='';
+  document.getElementById('rvC').value='';
+  document.getElementById('rvT').value='';
+  selStars=0;
+  document.querySelectorAll('#spick span').forEach(s=>s.classList.remove('lit'));
+  toast('Thank you for your review!');
+  el.scrollIntoView({behavior:'smooth',block:'center'});
 }
 
-// ===== VIDEO UNMUTE =====
-function initVideoUnmute() {
-  document.querySelectorAll('.video-unmute-btn').forEach(btn => {
-    const video = btn.closest('.video-container').querySelector('.site-video');
-    btn.addEventListener('click', () => {
-      video.muted = !video.muted;
-      const isMuted = video.muted;
-      btn.innerHTML = isMuted
-        ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg><span>Unmute</span>`
-        : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07"/></svg><span>Mute</span>`;
+/* ---- VIDEOS ---- */
+function initVideos() {
+  document.querySelectorAll('.umute').forEach(btn=>{
+    const vid=btn.closest('.vblock').querySelector('.vbg');
+    btn.addEventListener('click',()=>{
+      vid.muted=!vid.muted;
+      btn.innerHTML=vid.muted
+        ?`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg> Unmute`
+        :`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07"/></svg> Mute`;
     });
   });
 }
 
-// ===== BACK TO TOP =====
-function initBackToTop() {
-  document.getElementById('backToTop').addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
+/* ---- BACK TO TOP ---- */
+function initBTT() { document.getElementById('btt').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'})); }
+
+/* ---- TOAST ---- */
+function toast(msg) {
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('on');
+  clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('on'),2800);
 }
-
-// ===== SCROLL ANIMATIONS =====
-function initScrollAnimations() {
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.style.opacity = '1';
-        entry.target.style.transform = 'none';
-      }
-    });
-  }, { threshold: 0.1 });
-
-  document.querySelectorAll('.section-header').forEach(el => {
-    observer.observe(el);
-  });
-}
-
-// ===== CHECKOUT MODAL CLICK OUTSIDE =====
-document.addEventListener('click', e => {
-  const modal = document.getElementById('checkoutModal');
-  if (modal && e.target === modal) closeCheckout();
-});
