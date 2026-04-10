@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dahome — Premium Bedding Essentials | Uyo, Nigeria</title>
+  <meta name="description" content="Nigeria's est. plug for bathrobes, towels, duvets, blankets, indoor slippers, kids robes. Nationwide delivery from Uyo."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css"/>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker-bar">
+  <div class="ticker-track">
+    <span>Nationwide Delivery Available</span><span class="tdot"></span>
+    <span>Uyo: 1-Day Delivery</span><span class="tdot"></span>
+    <span>Outside Uyo: 2-Day Delivery</span><span class="tdot"></span>
+    <span>Est. Plug for Bathrobes, Towels, Duvets, Blankets, Slippers &amp; Kids Robes</span><span class="tdot"></span>
+    <span>Premium Quality. Guaranteed.</span><span class="tdot"></span>
+    <span>Nationwide Delivery Available</span><span class="tdot"></span>
+    <span>Uyo: 1-Day Delivery</span><span class="tdot"></span>
+    <span>Outside Uyo: 2-Day Delivery</span><span class="tdot"></span>
+    <span>Est. Plug for Bathrobes, Towels, Duvets, Blankets, Slippers &amp; Kids Robes</span><span class="tdot"></span>
+    <span>Premium Quality. Guaranteed.</span><span class="tdot"></span>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <img src="images/da.jpeg" alt="Dahome" class="logo-img"/>
+      <span class="logo-text">Dahome</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#products">Shop</a></li>
+      <li><a href="shop.html">Full Shop</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="cart-btn" id="cartToggle" aria-label="Cart">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#hero">Home</a>
+  <a href="#products">Shop</a>
+  <a href="shop.html">Full Shop</a>
+  <a href="#about">About</a>
+  <a href="#reviews">Reviews</a>
+  <a href="#faq">FAQ</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h3>Your Cart</h3>
+    <button class="cart-close" id="cartClose" aria-label="Close">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty" id="cartEmpty">
+      <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <p>Your cart is empty</p>
+      <button class="btn-gold-sm" id="cartShopBtn">Browse Products</button>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total-row">
+      <span>Total</span>
+      <span class="cart-total-val" id="cartTotal">₦0</span>
+    </div>
+    <button class="btn-gold w-full" id="checkoutBtn">Proceed to Checkout</button>
+  </div>
+</aside>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkoutOverlay" style="display:none">
+  <div class="checkout-modal" id="checkoutModal">
+    <button class="modal-close" id="checkoutClose" aria-label="Close">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <h3 class="modal-title">Complete Your Order</h3>
+    <p class="modal-sub">Fill in your details — we'll process via WhatsApp.</p>
+    <div class="order-summary" id="orderSummary"></div>
+    <div class="checkout-form">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="coName" placeholder="Your full name" autocomplete="name"/>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" id="coPhone" placeholder="e.g. 08012345678" autocomplete="tel"/>
+      </div>
+      <div class="form-group">
+        <label>Delivery Address</label>
+        <textarea id="coAddress" rows="3" placeholder="Street, City, State"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Additional Note (optional)</label>
+        <input type="text" id="coNote" placeholder="Any special instructions?"/>
+      </div>
+      <button class="btn-whatsapp w-full" id="sendWhatsappBtn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+        Send Order via WhatsApp
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== HERO SLIDER ========== -->
+<section class="hero" id="hero">
+  <!-- SLIDES -->
+  <div class="hero-slider" id="heroSlider">
+    <div class="hero-slide active" style="background-image:url('https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1920&q=80')">
+      <div class="slide-overlay"></div>
+      <div class="slide-content container">
+        <p class="hero-eyebrow">Nigeria's Est. Bedding Destination</p>
+        <h1 class="hero-title">Wrap Yourself<br>in <em>Pure Luxury</em></h1>
+        <p class="hero-desc">Premium duvets, bathrobes, towels and more — crafted for comfort, delivered to your door.</p>
+        <div class="hero-btns">
+          <a href="#products" class="btn-gold">Shop Now</a>
+          <a href="shop.html" class="btn-ghost">View Full Shop</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=1920&q=80')">
+      <div class="slide-overlay"></div>
+      <div class="slide-content container">
+        <p class="hero-eyebrow">Premium Quality. Every Thread.</p>
+        <h1 class="hero-title">Sleep the Way<br>You <em>Deserve</em></h1>
+        <p class="hero-desc">Soft blankets, plush bathrobes, and kids robes — because your family deserves the best.</p>
+        <div class="hero-btns">
+          <a href="#products" class="btn-gold">Explore Products</a>
+          <a href="#about" class="btn-ghost">Our Story</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-slide" style="background-image:url('https://i.pinimg.com/1200x/d1/fa/c7/d1fac751e0065628480ad97a1bbc8894.jpg')">
+      <div class="slide-overlay"></div>
+      <div class="slide-content container">
+        <p class="hero-eyebrow">Nationwide Delivery in 1–2 Days</p>
+        <h1 class="hero-title">Transform Your<br><em>Bedroom</em> Today</h1>
+        <p class="hero-desc">Over 2,000 happy families across Nigeria trust Dahome for premium bedding essentials.</p>
+        <div class="hero-btns">
+          <a href="#products" class="btn-gold">Shop Collection</a>
+          <a href="#contact" class="btn-ghost">Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDER CONTROLS -->
+  <button class="slider-arrow slider-prev" id="sliderPrev" aria-label="Previous slide">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+  </button>
+  <button class="slider-arrow slider-next" id="sliderNext" aria-label="Next slide">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+  </button>
+
+  <!-- DOTS -->
+  <div class="slider-dots" id="sliderDots">
+    <button class="dot active" data-idx="0" aria-label="Slide 1"></button>
+    <button class="dot" data-idx="1" aria-label="Slide 2"></button>
+    <button class="dot" data-idx="2" aria-label="Slide 3"></button>
+  </div>
+
+  <!-- PROGRESS BAR -->
+  <div class="slider-progress"><div class="slider-progress-bar" id="sliderProgressBar"></div></div>
+
+  <div class="hero-scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-bar"></div>
+  </div>
+</section>
+
+<!-- ========== STATS STRIP ========== -->
+<section class="stats-strip">
+  <div class="container stats-inner">
+    <div class="stat-item" data-aos="fade-up" data-aos-delay="0">
+      <span class="stat-num">2,000+</span>
+      <span class="stat-lbl">Happy Customers</span>
+    </div>
+    <div class="stat-sep"></div>
+    <div class="stat-item" data-aos="fade-up" data-aos-delay="80">
+      <span class="stat-num">100%</span>
+      <span class="stat-lbl">Premium Quality</span>
+    </div>
+    <div class="stat-sep"></div>
+    <div class="stat-item" data-aos="fade-up" data-aos-delay="160">
+      <span class="stat-num">1–2 Days</span>
+      <span class="stat-lbl">Nationwide Delivery</span>
+    </div>
+    <div class="stat-sep"></div>
+    <div class="stat-item" data-aos="fade-up" data-aos-delay="240">
+      <span class="stat-num">5 Years</span>
+      <span class="stat-lbl">Trusted Excellence</span>
+    </div>
+  </div>
+</section>
+
+<!-- ========== COUNTDOWN ========== -->
+<section class="countdown-section" id="countdown-section">
+  <div class="countdown-bg-img"></div>
+  <div class="container countdown-inner">
+    <div class="cd-left" data-aos="fade-right">
+      <p class="cd-eyebrow">Limited Time</p>
+      <h2 class="cd-title">Up to 20% Off<br>Selected Duvets</h2>
+      <p class="cd-sub">Don't miss out. Stock is limited and this offer ends soon.</p>
+      <a href="#products" class="btn-gold">Claim Offer</a>
+    </div>
+    <div class="cd-right" data-aos="fade-left" data-aos-delay="100">
+      <p class="cd-timer-lbl">Offer Ends In</p>
+      <div class="timer" id="timer">
+        <div class="t-blk"><span id="tDays">00</span><label>Days</label></div>
+        <div class="t-sep">:</div>
+        <div class="t-blk"><span id="tHours">00</span><label>Hours</label></div>
+        <div class="t-sep">:</div>
+        <div class="t-blk"><span id="tMins">00</span><label>Mins</label></div>
+        <div class="t-sep">:</div>
+        <div class="t-blk"><span id="tSecs">00</span><label>Secs</label></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CATEGORIES ========== -->
+<section class="cat-section" id="categories">
+  <div class="container">
+    <div class="section-head" data-aos="fade-up">
+      <p class="section-eyebrow">Browse By Category</p>
+      <h2 class="section-title">Our Collections</h2>
+    </div>
+    <div class="cat-pills" data-aos="fade-up" data-aos-delay="80">
+      <button class="pill active" data-filter="all">All</button>
+      <button class="pill" data-filter="duvets">Duvets</button>
+      <button class="pill" data-filter="bathrobes">Bathrobes</button>
+      <button class="pill" data-filter="towels">Towels</button>
+      <button class="pill" data-filter="blankets">Blankets</button>
+      <button class="pill" data-filter="slippers">Slippers</button>
+      <button class="pill" data-filter="kids">Kids Robes</button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PRODUCTS ========== -->
+<section class="products-section" id="products">
+  <div class="container">
+    <div class="section-head" data-aos="fade-up">
+      <p class="section-eyebrow">What We Offer</p>
+      <h2 class="section-title">Featured Products</h2>
+      <p class="section-sub">Handpicked quality. Priced to delight.</p>
+    </div>
+    <div class="products-grid" id="productsGrid">
+
+      <!-- Polish Strips Duvet -->
+      <article class="prod-card" data-category="duvets" data-aos="fade-up" data-aos-delay="0">
+        <div class="prod-img-wrap">
+          <img class="prod-img" src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600&q=80" alt="Polish Strips Duvet Set" loading="lazy"/>
+          <span class="prod-badge badge-best">Bestseller</span>
+        </div>
+        <div class="prod-body">
+          <p class="prod-cat">Duvets</p>
+          <h3 class="prod-name">Polish Strips Duvet Set</h3>
+          <p class="prod-desc">Elegant polish-strips pattern with premium stitching. Soft, durable, and available in all bed sizes.</p>
+          <div class="size-grid">
+            <button class="sz active" data-pid="p1" data-price="45000" data-size="4x6">4x6 — 45k</button>
+            <button class="sz" data-pid="p1" data-price="55000" data-size="6x6">6x6 — 55k</button>
+            <button class="sz" data-pid="p1" data-price="65000" data-size="7x7">7x7 — 65k</button>
+          </div>
+          <div class="prod-footer">
+            <span class="prod-price" id="pr-p1">₦45,000</span>
+            <div class="qty-row">
+              <button class="q-btn" data-dir="-1" data-pid="p1">−</button>
+              <span class="q-val" id="qv-p1">1</span>
+              <button class="q-btn" data-dir="1" data-pid="p1">+</button>
+            </div>
+            <button class="atc-btn" data-pid="p1" data-name="Polish Strips Duvet" data-price="45000" data-size="4x6">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Pin Truck Duvet -->
+      <article class="prod-card" data-category="duvets" data-aos="fade-up" data-aos-delay="80">
+        <div class="prod-img-wrap">
+          <img class="prod-img" src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=600&q=80" alt="Pin Truck Duvet Set" loading="lazy"/>
+          <span class="prod-badge badge-new">New Arrival</span>
+        </div>
+        <div class="prod-body">
+          <p class="prod-cat">Duvets</p>
+          <h3 class="prod-name">Pin Truck Duvet Set</h3>
+          <p class="prod-desc">Sophisticated pin-truck design with deep fill. Perfect for cool nights and cozy mornings.</p>
+          <div class="size-grid">
+            <button class="sz active" data-pid="p2" data-price="45000" data-size="4x6">4x6 — 45k</button>
+            <button class="sz" data-pid="p2" data-price="55000" data-size="6x6">6x6 — 55k</button>
+            <button class="sz" data-pid="p2" data-price="68000" data-size="7x7">7x7 — 68k</button>
+          </div>
+          <div class="prod-footer">
+            <span class="prod-price" id="pr-p2">₦45,000</span>
+            <div class="qty-row">
+              <button class="q-btn" data-dir="-1" data-pid="p2">−</button>
+              <span class="q-val" id="qv-p2">1</span>
+              <button class="q-btn" data-dir="1" data-pid="p2">+</button>
+            </div>
+            <button class="atc-btn" data-pid="p2" data-name="Pin Truck Duvet" data-price="45000" data-size="4x6">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Classic Duvet -->
+      <article class="prod-card" data-category="duvets" data-aos="fade-up" data-aos-delay="160">
+        <div class="prod-img-wrap">
+          <img class="prod-img" src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=600&q=80" alt="Classic Duvet Set" loading="lazy"/>
+        </div>
+        <div class="prod-body">
+          <p class="prod-cat">Duvets</p>
+          <h3 class="prod-name">Classic Duvet Set</h3>
+          <p class="prod-desc">Timeless design, everyday luxury. Breathable and easy-wash fabric for the whole family.</p>
+          <div class="size-grid">
+            <button class="sz active" data-pid="p3" data-price="30000" data-size="4x6">4x6 — 30k</button>
+            <button class="sz" data-pid="p3" data-price="35000" data-size="6x6">6x6 — 35k</button>
+            <button class="sz" data-pid="p3" data-price="38000" data-size="7x7">7x7 — 38k</button>
+          </div>
+          <div class="prod-footer">
+            <span class="prod-price" id="pr-p3">₦30,000</span>
+            <div class="qty-row">
+              <button class="q-btn" data-dir="-1" data-pid="p3">−</button>
+              <span class="q-val" id="qv-p3">1</span>
+              <button class="q-btn" data-dir="1" data-pid="p3">+</button>
+            </div>
+            <button class="atc-btn" data-pid="p3" data-name="Classic Duvet" data-price="30000" data-size="4x6">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Bathrobe + Slippers -->
+      <article class="prod-card" data-category="bathrobes" data-aos="fade-up" data-aos-delay="0">
+        <div class="prod-img-wrap">
+          <img class="prod-img" src="https://images.unsplash.com/photo-1585412727339-54e4bae3bbf9?w=600&q=80" alt="Premium Bathrobe and Slippers" loading="lazy"/>
+          <span class="prod-badge badge-hot">Hot Deal</span>
+        </div>
+        <div class="prod-body">
+          <p class="prod-cat">Bathrobes</p>
+          <h3 class="prod-name">Premium Bathrobe + Slippers</h3>
+          <p class="prod-desc">Luxuriously soft waffle-knit bathrobe bundled with matching indoor slippers. The ultimate comfort set.</p>
+          <div class="size-grid single">
+            <button class="sz active" data-pid="p4" data-price="30000" data-size="Full Set">Full Set — 30k</button>
+          </div>
+          <div class="prod-footer">
+            <span class="prod-price" id="pr-p4">₦30,000</span>
+            <div class="qty-row">
+              <button class="q-btn" data-dir="-1" data-pid="p4">−</button>
+              <span class="q-val" id="qv-p4">1</span>
+              <button class="q-btn" data-dir="1" data-pid="p4">+</button>
+            </div>
+            <button class="atc-btn" data-pid="p4" data-name="Premium Bathrobe + Slippers" data-price="30000" data-size="Full Set">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Towels -->
+      <article class="prod-card" data-category="towels" data-aos="fade-up" data-aos-delay="80">
+        <div class="prod-img-wrap">
+          <img class="prod-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Premium Bath Towel Set" loading="lazy"/>
+        </div>
+        <div class="prod-body">
+          <p class="prod-cat">Towels</p>
+          <h3 class="prod-name">Premium Bath Towel Set</h3>
+          <p class="prod-desc">Extra-thick Egyptian cotton blend. Ultra-absorbent and quick-dry. A must-have for every bathroom.</p>
+          <div class="size-grid">
+            <button class="sz active" data-pid="p5" data-price="12000" data-size="Single">Single — 12k</button>
+            <button class="sz" data-pid="p5" data-price="22000" data-size="Pair">Pair — 22k</button>
+            <button class="sz" data-pid="p5" data-price="38000" data-size="Set of 4">Set of 4 — 38k</button>
+          </div>
+          <div class="prod-footer">
+            <span class="prod-price" id="pr-p5">₦12,000</span>
+            <div class="qty-row">
+              <button class="q-btn" data-dir="-1" data-pid="p5">−</button>
+              <span class="q-val" id="qv-p5">1</span>
+              <button class="q-btn" data-dir="1" data-pid="p5">+</button>
+            </div>
+            <button class="atc-btn" data-pid="p5" data-name="Premium Bath Towel" data-price="12000" data-size="Single">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Blanket -->
+      <article class="prod-card" data-category="blankets" data-aos="fade-up" data-aos-delay="160">
+        <div class="prod-img-wrap">
+          <img class="prod-img" src="https://images.unsplash.com/photo-1544457070-4cd773b4d71e?w=600&q=80" alt="Fleece Luxury Blanket" loading="lazy"/>
+        </div>
+        <div class="prod-body">
+          <p class="prod-cat">Blankets</p>
+          <h3 class="prod-name">Fleece Luxury Blanket</h3>
+          <p class="prod-desc">Plush double-layer fleece for maximum warmth. Machine washable and anti-pilling for lasting comfort.</p>
+          <div class="size-grid">
+            <button class="sz active" data-pid="p6" data-price="18000" data-size="Single">Single — 18k</button>
+            <button class="sz" data-pid="p6" data-price="25000" data-size="Double">Double — 25k</button>
+          </div>
+          <div class="prod-footer">
+            <span class="prod-price" id="pr-p6">₦18,000</span>
+            <div class="qty-row">
+              <button class="q-btn" data-dir="-1" data-pid="p6">−</button>
+              <span class="q-val" id="qv-p6">1</span>
+              <button class="q-btn" data-dir="1" data-pid="p6">+</button>
+            </div>
+            <button class="atc-btn" data-pid="p6" data-name="Fleece Luxury Blanket" data-price="18000" data-size="Single">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Indoor Slippers -->
+      <article class="prod-card" data-category="slippers" data-aos="fade-up" data-aos-delay="0">
+        <div class="prod-img-wrap">
+          <img class="prod-img" src="https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=600&q=80" alt="Plush Indoor Slippers" loading="lazy"/>
+        </div>
+        <div class="prod-body">
+          <p class="prod-cat">Indoor Slippers</p>
+          <h3 class="prod-name">Plush Indoor Slippers</h3>
+          <p class="prod-desc">Cloud-soft memory foam sole with anti-slip base. Warm, cozy, and perfect for the whole family.</p>
+          <div class="size-grid">
+            <button class="sz active" data-pid="p7" data-price="8000" data-size="S/M">S/M — 8k</button>
+            <button class="sz" data-pid="p7" data-price="9000" data-size="L/XL">L/XL — 9k</button>
+          </div>
+          <div class="prod-footer">
+            <span class="prod-price" id="pr-p7">₦8,000</span>
+            <div class="qty-row">
+              <button class="q-btn" data-dir="-1" data-pid="p7">−</button>
+              <span class="q-val" id="qv-p7">1</span>
+              <button class="q-btn" data-dir="1" data-pid="p7">+</button>
+            </div>
+            <button class="atc-btn" data-pid="p7" data-name="Plush Indoor Slippers" data-price="8000" data-size="S/M">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Kids Robe -->
+      <article class="prod-card" data-category="kids" data-aos="fade-up" data-aos-delay="80">
+        <div class="prod-img-wrap">
+          <img class="prod-img" src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=600&q=80" alt="Kids Hooded Bathrobe" loading="lazy"/>
+          <span class="prod-badge badge-new">Kids Fave</span>
+        </div>
+        <div class="prod-body">
+          <p class="prod-cat">Kids Robes</p>
+          <h3 class="prod-name">Kids Hooded Bathrobe</h3>
+          <p class="prod-desc">Adorable hooded design in super-soft terry cotton. Safe, hypoallergenic, and easy to wash.</p>
+          <div class="size-grid">
+            <button class="sz active" data-pid="p8" data-price="12000" data-size="2–4 yrs">2–4 yrs — 12k</button>
+            <button class="sz" data-pid="p8" data-price="14000" data-size="5–8 yrs">5–8 yrs — 14k</button>
+            <button class="sz" data-pid="p8" data-price="16000" data-size="9–12 yrs">9–12 yrs — 16k</button>
+          </div>
+          <div class="prod-footer">
+            <span class="prod-price" id="pr-p8">₦12,000</span>
+            <div class="qty-row">
+              <button class="q-btn" data-dir="-1" data-pid="p8">−</button>
+              <span class="q-val" id="qv-p8">1</span>
+              <button class="q-btn" data-dir="1" data-pid="p8">+</button>
+            </div>
+            <button class="atc-btn" data-pid="p8" data-name="Kids Hooded Bathrobe" data-price="12000" data-size="2–4 yrs">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+    <div class="products-cta" data-aos="fade-up">
+      <p>Explore our full catalogue — hundreds more products await.</p>
+      <a href="shop.html" class="btn-gold">View Full Shop</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ABOUT ========== -->
+<section class="about-section" id="about">
+  <div class="container about-inner">
+    <div class="about-img-block" data-aos="fade-right">
+      <img class="about-img-main" src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=800&q=80" alt="Dahome Premium Bedding"/>
+      <div class="about-img-accent"></div>
+      <div class="about-badge-float">
+        <span class="abf-num">5+</span>
+        <span class="abf-txt">Years of<br>Excellence</span>
+      </div>
+    </div>
+    <div class="about-text" data-aos="fade-left" data-aos-delay="100">
+      <p class="section-eyebrow">Our Story</p>
+      <h2 class="section-title">The Est. Plug for<br>Premium Bedding</h2>
+      <p class="about-p">Dahome started with a simple belief — every Nigerian home deserves world-class bedding comfort without compromise. Based in Uyo, Akwa Ibom, we have spent years sourcing, curating, and delivering the finest bathrobes, duvets, towels, blankets, slippers, and kids robes across Nigeria.</p>
+      <p class="about-p">We are not just a store. We are your bedding plug — trusted by thousands of families nationwide for quality, fair pricing, and fast delivery.</p>
+      <div class="about-features">
+        <div class="af-item">
+          <div class="af-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+          <span>Premium certified fabrics</span>
+        </div>
+        <div class="af-item">
+          <div class="af-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+          <span>Nationwide delivery 1–2 days</span>
+        </div>
+        <div class="af-item">
+          <div class="af-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <span>100% authentic, no imitations</span>
+        </div>
+        <div class="af-item">
+          <div class="af-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+          <span>Trusted by 2,000+ families</span>
+        </div>
+      </div>
+      <a href="#products" class="btn-gold">Shop Our Range</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== REVIEWS ========== -->
+<section class="reviews-section" id="reviews">
+  <div class="container">
+    <div class="section-head" data-aos="fade-up">
+      <p class="section-eyebrow">Customer Reviews</p>
+      <h2 class="section-title">What Our Customers Say</h2>
+      <p class="section-sub">Real reviews from real people across Nigeria.</p>
+    </div>
+    <div class="reviews-grid" id="reviewsGrid">
+      <div class="review-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="rv-top">
+          <div class="rv-avatar" style="background:#c8a96e22;color:#c8a96e">A</div>
+          <div class="rv-meta"><strong>Adaeze O.</strong><span>Lagos, Nigeria</span></div>
+          <div class="rv-google"><svg width="14" height="14" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg><span>Google</span></div>
+        </div>
+        <div class="rv-stars">★★★★★</div>
+        <p class="rv-text">"I ordered the Polish Strips Duvet set and it arrived the next day. The quality is outstanding — soft, thick, and exactly as described. Dahome is definitely my go-to bedding plug in Nigeria."</p>
+        <span class="rv-date">2 weeks ago</span>
+      </div>
+      <div class="review-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="rv-top">
+          <div class="rv-avatar" style="background:#8fb8d422;color:#4a7a9b">C</div>
+          <div class="rv-meta"><strong>Chukwuemeka B.</strong><span>Abuja, Nigeria</span></div>
+          <div class="rv-google"><svg width="14" height="14" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg><span>Google</span></div>
+        </div>
+        <div class="rv-stars">★★★★★</div>
+        <p class="rv-text">"The bathrobe and slippers combo is incredible value. My wife absolutely loves it. Delivery to Abuja was smooth — 2 days exactly as promised. Will be ordering again for my hotel guests."</p>
+        <span class="rv-date">1 month ago</span>
+      </div>
+      <div class="review-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="rv-top">
+          <div class="rv-avatar" style="background:#d4a96a22;color:#8b5e1a">F</div>
+          <div class="rv-meta"><strong>Fatima A.</strong><span>Kano, Nigeria</span></div>
+          <div class="rv-google"><svg width="14" height="14" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg><span>Google</span></div>
+        </div>
+        <div class="rv-stars">★★★★★</div>
+        <p class="rv-text">"Ordered the kids hooded robes for my three children — they haven't taken them off since delivery! The fabric is so soft and the stitching is top quality. Thank you Dahome!"</p>
+        <span class="rv-date">3 weeks ago</span>
+      </div>
+      <div class="review-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="rv-top">
+          <div class="rv-avatar" style="background:#b8d4a022;color:#4a7a2a">O</div>
+          <div class="rv-meta"><strong>Olumide T.</strong><span>Port Harcourt, Nigeria</span></div>
+          <div class="rv-google"><svg width="14" height="14" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg><span>Google</span></div>
+        </div>
+        <div class="rv-stars">★★★★★</div>
+        <p class="rv-text">"Best duvet I've bought in Nigeria. The Pin Truck set is exactly what I needed for my guest room. Premium feel, great packaging, and fast delivery. Highly recommend Dahome to everyone."</p>
+        <span class="rv-date">5 days ago</span>
+      </div>
+      <div class="review-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="rv-top">
+          <div class="rv-avatar" style="background:#d4c8a022;color:#7a6a1e">N</div>
+          <div class="rv-meta"><strong>Ngozi M.</strong><span>Enugu, Nigeria</span></div>
+          <div class="rv-google"><svg width="14" height="14" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg><span>Google</span></div>
+        </div>
+        <div class="rv-stars">★★★★☆</div>
+        <p class="rv-text">"Ordered the towel set and blanket together. Very good quality and the price is fair compared to other places. Delivery was 2 days to Enugu. Will definitely order again for my Airbnb."</p>
+        <span class="rv-date">2 months ago</span>
+      </div>
+      <div class="review-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="rv-top">
+          <div class="rv-avatar" style="background:#a0c8d422;color:#1a5a7a">I</div>
+          <div class="rv-meta"><strong>Ibrahim S.</strong><span>Uyo, Nigeria</span></div>
+          <div class="rv-google"><svg width="14" height="14" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg><span>Google</span></div>
+        </div>
+        <div class="rv-stars">★★★★★</div>
+        <p class="rv-text">"Local pickup in Uyo was super easy. The team is friendly and helpful. Got the fleece blanket and my whole family is fighting over it now. Truly premium quality at a great price."</p>
+        <span class="rv-date">1 week ago</span>
+      </div>
+    </div>
+
+    <!-- LEAVE A REVIEW -->
+    <div class="leave-review-wrap" data-aos="fade-up">
+      <h3 class="lr-title">Leave a Review</h3>
+      <p class="lr-sub">Had a great experience? Share it with others.</p>
+      <div class="lr-form">
+        <div class="lr-row">
+          <div class="form-group"><label>Your Name</label><input type="text" id="lrName" placeholder="Full name"/></div>
+          <div class="form-group"><label>Location</label><input type="text" id="lrLocation" placeholder="City, State"/></div>
+        </div>
+        <div class="form-group">
+          <label>Rating</label>
+          <div class="star-picker" id="starPicker">
+            <span class="sp-star" data-val="1">★</span>
+            <span class="sp-star" data-val="2">★</span>
+            <span class="sp-star" data-val="3">★</span>
+            <span class="sp-star" data-val="4">★</span>
+            <span class="sp-star" data-val="5">★</span>
+          </div>
+          <input type="hidden" id="lrRating" value="0"/>
+        </div>
+        <div class="form-group"><label>Your Review</label><textarea id="lrText" rows="4" placeholder="Tell others about your experience..."></textarea></div>
+        <button class="btn-gold" id="submitReviewBtn">Submit Review</button>
+        <p class="lr-success" id="lrSuccess" style="display:none">Thank you! Your review has been submitted.</p>
+      </div>
+    </div>
+    <div class="reviews-cta" data-aos="fade-up">
+      <a href="#products" class="btn-gold">Shop Now — Join Happy Customers</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FAQ ========== -->
+<section class="faq-section" id="faq">
+  <div class="container">
+    <div class="section-head" data-aos="fade-up">
+      <p class="section-eyebrow">Got Questions?</p>
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <p class="section-sub">Everything you need to know about ordering from Dahome.</p>
+    </div>
+    <div class="faq-grid">
+      <div class="faq-item" data-aos="fade-up" data-aos-delay="0"><button class="faq-q">How long does delivery take? <span class="faq-icon">+</span></button><div class="faq-a"><p>Delivery within Uyo takes 1 day. Outside Uyo, we deliver nationwide in 2 days. We work with reliable logistics partners to ensure your order arrives safely and on time.</p></div></div>
+      <div class="faq-item" data-aos="fade-up" data-aos-delay="40"><button class="faq-q">How do I place an order? <span class="faq-icon">+</span></button><div class="faq-a"><p>Simply browse our products, select your preferred size and quantity, add to cart, then proceed to checkout. Fill in your details and your full order is sent to us via WhatsApp for quick confirmation and payment.</p></div></div>
+      <div class="faq-item" data-aos="fade-up" data-aos-delay="80"><button class="faq-q">What payment methods do you accept? <span class="faq-icon">+</span></button><div class="faq-a"><p>We accept bank transfers and mobile payments. After sending your order via WhatsApp, our team will provide bank account details for payment. We confirm and dispatch once payment is received.</p></div></div>
+      <div class="faq-item" data-aos="fade-up" data-aos-delay="120"><button class="faq-q">Are the products original and high quality? <span class="faq-icon">+</span></button><div class="faq-a"><p>Absolutely. All Dahome products are 100% authentic and sourced from verified premium suppliers. We do not deal in imitations or low-quality alternatives. Your satisfaction is our guarantee.</p></div></div>
+      <div class="faq-item" data-aos="fade-up" data-aos-delay="160"><button class="faq-q">Can I return or exchange a product? <span class="faq-icon">+</span></button><div class="faq-a"><p>Yes. If you receive a damaged or incorrect item, contact us within 48 hours of delivery via WhatsApp on 09031538922 and we will arrange an exchange or resolution promptly.</p></div></div>
+      <div class="faq-item" data-aos="fade-up" data-aos-delay="200"><button class="faq-q">Do you deliver to my state? <span class="faq-icon">+</span></button><div class="faq-a"><p>Yes. We deliver nationwide across all 36 states in Nigeria. Uyo and nearby areas receive next-day delivery, while other states receive their orders within 2 business days.</p></div></div>
+      <div class="faq-item" data-aos="fade-up" data-aos-delay="240"><button class="faq-q">Can I order in bulk for my hotel or business? <span class="faq-icon">+</span></button><div class="faq-a"><p>Definitely. We offer bulk pricing for hotels, Airbnbs, hospitals, and businesses. Reach out via our contact form or WhatsApp to discuss your requirements and get a custom quote.</p></div></div>
+      <div class="faq-item" data-aos="fade-up" data-aos-delay="280"><button class="faq-q">What sizes are available for duvets? <span class="faq-icon">+</span></button><div class="faq-a"><p>Our duvets come in three standard sizes: 4x6 (single/twin), 6x6 (queen), and 7x7 (king). Size and pricing details are displayed on each product card so you can choose the perfect fit.</p></div></div>
+    </div>
+    <div class="faq-cta" data-aos="fade-up"><p>Still have questions?</p><a href="#contact" class="btn-gold">Contact Us</a></div>
+  </div>
+</section>
+
+<!-- ========== CONTACT ========== -->
+<section class="contact-section" id="contact">
+  <div class="container contact-inner">
+    <div class="contact-left" data-aos="fade-right">
+      <p class="section-eyebrow">Get In Touch</p>
+      <h2 class="section-title">We Are Here<br>For You</h2>
+      <p class="contact-desc">Have a question, bulk order enquiry, or just want to say hello? Reach out — our team responds quickly.</p>
+      <div class="contact-info-list">
+        <div class="ci-item"><div class="ci-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.16 6.16l.98-.98a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><div><strong>Phone / WhatsApp</strong><span>09031538922</span></div></div>
+        <div class="ci-item"><div class="ci-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div><strong>Email</strong><span>dahome@gmail.com</span></div></div>
+        <div class="ci-item"><div class="ci-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><strong>Office</strong><span>Uyo, Akwa Ibom State, Nigeria</span></div></div>
+        <div class="ci-item"><div class="ci-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div><strong>Hours</strong><span>Mon – Sat: 8am – 8pm</span></div></div>
+      </div>
+    </div>
+    <div class="contact-right" data-aos="fade-left" data-aos-delay="100">
+      <div class="contact-form-card">
+        <h3 class="cf-title">Send Us a Message</h3>
+        <p class="cf-sub">We'll reply on WhatsApp within minutes.</p>
+        <div class="cf-row">
+          <div class="form-group"><label>Full Name</label><input type="text" id="cfName" placeholder="Your full name"/></div>
+          <div class="form-group"><label>Phone Number</label><input type="tel" id="cfPhone" placeholder="08012345678"/></div>
+        </div>
+        <div class="form-group"><label>Subject</label>
+          <select id="cfSubject">
+            <option value="">Select a subject</option>
+            <option>Product Enquiry</option>
+            <option>Bulk / Wholesale Order</option>
+            <option>Delivery Question</option>
+            <option>After-Sales Support</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Message</label><textarea id="cfMessage" rows="5" placeholder="Type your message here..."></textarea></div>
+        <button class="btn-whatsapp w-full" id="contactWhatsappBtn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+          Send via WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="index.html" class="logo" style="margin-bottom:16px;display:inline-flex;">
+        <img src="logo.svg" alt="Dahome" class="logo-img"/>
+        <span class="logo-text">Dahome</span>
+      </a>
+      <p class="footer-tagline">Nigeria's est. plug for premium bedding essentials. Based in Uyo, delivering nationwide.</p>
+      <div class="footer-socials">
+        <a href="https://wa.me/2349031538922" target="_blank" aria-label="WhatsApp" class="social-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="#hero">Home</a></li><li><a href="#products">Shop</a></li><li><a href="shop.html">Full Shop</a></li><li><a href="#about">About</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+    <div class="footer-col"><h4>Categories</h4><ul><li><a href="#products">Duvets</a></li><li><a href="#products">Bathrobes</a></li><li><a href="#products">Towels</a></li><li><a href="#products">Blankets</a></li><li><a href="#products">Indoor Slippers</a></li><li><a href="#products">Kids Robes</a></li></ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul><li><a href="tel:09031538922">09031538922</a></li><li><a href="mailto:dahome@gmail.com">dahome@gmail.com</a></li><li><span>Uyo, Akwa Ibom, Nigeria</span></li><li><span>Mon–Sat: 8am – 8pm</span></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2025 Dahome. All rights reserved. Premium Bedding Essentials, Uyo Nigeria.</p></div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<!-- WHATSAPP STICKY -->
+<a href="https://wa.me/2349031538922" target="_blank" class="wa-sticky" aria-label="WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+  <span class="wa-tooltip">Order on WhatsApp</span>
+</a>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
